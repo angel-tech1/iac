@@ -1,0 +1,28 @@
+AWSTemplateFormatVersion: 2010-09-09
+
+Description: S3 Bucket to Host ur simple CodePipeline CloudFormation Templayes
+
+Resources:
+    S3Bucket:
+        DeletionPolicy: Retain
+        Type: 'AWS::S3::Bucket'
+        Description: Creating S3 Bucket to host our simple CodePipeline CloudFormation templates
+        Properties:
+            BucketName: s3-awscloudautomation-demo
+            AccessControl: Private
+            PublicAccessBlockConfiguration:
+                BlockPublicAcls: true
+                BlockPublicPolicy: true
+                IgnorePublicAcls: true
+                RestrictPublicBuckets: true
+            BucketEncryption:
+                ServerSideEncryptionConfiguration:
+                  - ServerSideEncryptionByDefault:
+                    SSEAAlgorithm: AES256
+            VersioningConfiguration:
+                Status: Enabled
+        Outputs:
+            S3Bucket:
+                Description: Bucket created using this template
+                Value: !Ref S3Bucket
+                
